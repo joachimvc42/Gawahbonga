@@ -16,22 +16,23 @@ export default function Home() {
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-10 md:grid-cols-[1.05fr_1fr] md:pt-16">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-leaf">
-            Fondation Gawahbonga · {FOUNDATION.village}, {FOUNDATION.island}
+            {FOUNDATION.name} · {FOUNDATION.village}, {FOUNDATION.island}
           </p>
           <h1 className="font-display mt-4 text-4xl font-semibold leading-[1.08] text-forest sm:text-5xl lg:text-6xl">
             Plantez un arbre à Lombok et gravez-y votre nom.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            La fondation a planté {nf.format(FOUNDATION.treesPlanted)} arbres en {FOUNDATION.treesYears} ans
-            autour du village de Bonga et fait tourner une école gratuite pour {FOUNDATION.students} élèves.
-            Pour 10 €, vous ajoutez un arbre à la forêt, avec le nom ou le mot de votre choix.
+            Depuis {FOUNDATION.since}, les familles de {FOUNDATION.hamlet} ont planté plus de{" "}
+            {nf.format(FOUNDATION.treesPlanted)} arbres sur le {FOUNDATION.mountain} et attribué des bourses à plus de{" "}
+            {FOUNDATION.scholarshipStudents} élèves. Pour 10 €, vous ajoutez un arbre à la forêt, avec le nom ou le
+            mot de votre choix.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/donner?projet=arbres"
               className="rounded-full bg-forest px-6 py-3.5 font-semibold text-paper shadow-sm hover:bg-forest-2"
             >
-              Planter un arbre · 10 €
+              Adopter un arbre · 10 €
             </Link>
             <Link
               href="#projets"
@@ -46,9 +47,10 @@ export default function Home() {
 
       {/* Chiffres */}
       <section className="border-y border-line bg-sand/60">
-        <dl className="mx-auto grid max-w-6xl gap-px px-5 sm:grid-cols-3">
-          <Stat value={nf.format(FOUNDATION.treesPlanted)} label={`arbres plantés en ${FOUNDATION.treesYears} ans`} />
-          <Stat value={nf.format(FOUNDATION.students)} label="élèves à l'école, sans frais de scolarité" />
+        <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-px px-5 md:grid-cols-4">
+          <Stat value={`${nf.format(FOUNDATION.treesPlanted)}+`} label={`arbres plantés depuis ${FOUNDATION.since}`} />
+          <Stat value={`${FOUNDATION.hectaresRestored} ha`} label="de forêt et de terres restaurés" />
+          <Stat value={`${FOUNDATION.scholarshipStudents}+`} label="élèves boursiers" />
           <Suspense fallback={<Stat value="…" label="arbres financés sur ce site" />}>
             <LiveTrees />
           </Suspense>
@@ -92,7 +94,7 @@ export default function Home() {
           </div>
         </Link>
 
-        <div className="mt-6 grid gap-5 sm:grid-cols-2">
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {others.map((p) => (
             <Link
               key={p.slug}
@@ -165,6 +167,10 @@ function Stat({ value, label }: { value: string; label: string }) {
 
 async function LiveTrees() {
   const stats = await getDonationStats();
+  // Tant qu'aucun arbre n'est financé ici, on montre un chiffre de la fondation plutôt qu'un « 0 ».
+  if (stats.treesFunded === 0) {
+    return <Stat value={`${FOUNDATION.youthEducated}+`} label="jeunes formés" />;
+  }
   return <Stat value={nf.format(stats.treesFunded)} label="arbres financés sur ce site" />;
 }
 
@@ -177,7 +183,7 @@ async function ForestPreview() {
         <p className="mt-4 font-semibold text-forest">Aucun arbre gravé pour l&apos;instant.</p>
         <p className="mt-1 text-sm text-muted">Le premier nom gravé apparaîtra ici.</p>
         <Link href="/donner?projet=arbres" className="mt-5 rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-paper">
-          Planter le premier arbre
+          Adopter le premier arbre
         </Link>
       </div>
     );

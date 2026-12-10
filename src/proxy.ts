@@ -7,7 +7,7 @@ export function proxy(request: NextRequest) {
   }
   return new NextResponse("Accès réservé à la fondation.", {
     status: 401,
-    headers: { "WWW-Authenticate": 'Basic realm="Gawahbonga admin", charset="UTF-8"' },
+    headers: { "WWW-Authenticate": 'Basic realm="Gawah Bonga admin", charset="UTF-8"' },
   });
 }
 

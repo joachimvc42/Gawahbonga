@@ -4,7 +4,7 @@ import { DonationForm } from "@/components/donation-form";
 
 export const metadata: Metadata = {
   title: "Faire un don",
-  description: "Plantez un arbre à 10 € avec votre nom gravé, ou soutenez l'école, les jeunes filles et l'aquaponie à Bonga.",
+  description: "Adoptez un arbre à 10 € avec votre nom gravé, ou soutenez les enseignants, l'école, les jeunes filles et l'aquaponie à Lombok.",
 };
 
 export default function DonatePage({ searchParams }: PageProps<"/donner">) {

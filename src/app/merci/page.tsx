@@ -81,7 +81,7 @@ async function ThanksContent({ searchParams }: { searchParams: PageProps<"/merci
           {summary.paid ? "." : ", en attente de confirmation par votre banque."}
         </p>
       ) : (
-        <p className="mt-4 text-lg text-muted">Votre don a bien été transmis à la fondation Gawahbonga.</p>
+        <p className="mt-4 text-lg text-muted">Votre don a bien été transmis à la Gawah Bonga Foundation.</p>
       )}
 
       {isTree ? (

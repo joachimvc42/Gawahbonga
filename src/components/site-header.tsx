@@ -5,15 +5,15 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-line/70 bg-paper/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-        <Link href="/" className="flex items-center gap-2.5 text-forest" aria-label="Gawahbonga, accueil">
-          <Logo className="h-8 w-8" />
-          <span className="font-display text-xl font-semibold">Gawahbonga</span>
+        <Link href="/" className="flex shrink-0 items-center gap-2 text-forest" aria-label="Gawah Bonga Foundation, accueil">
+          <Logo className="h-9 w-9" preload />
+          <span className="font-display whitespace-nowrap text-lg font-semibold sm:text-xl">Gawah Bonga</span>
         </Link>
         <nav className="flex items-center gap-1 text-sm font-medium sm:gap-2">
           <Link href="/#projets" className="hidden rounded-full px-3 py-2 text-ink/80 hover:bg-sand sm:inline-block">
             Projets
           </Link>
-          <Link href="/foret" className="rounded-full px-3 py-2 text-ink/80 hover:bg-sand">
+          <Link href="/foret" className="whitespace-nowrap rounded-full px-3 py-2 text-ink/80 hover:bg-sand">
             La forêt
           </Link>
           <Link

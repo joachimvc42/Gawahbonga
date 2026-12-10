@@ -1,8 +1,10 @@
-# Gawahbonga, site de dons
+# Gawah Bonga Foundation, site de dons
 
-Site de dons pour la fondation Gawahbonga, à Bonga (Lombok, Indonésie).
-Le donateur choisit un projet : planter un arbre (10 €, avec un nom ou un mot gravé),
-l'école, l'éducation des jeunes filles, l'aquaponie, ou « là où c'est le plus utile ».
+Site de dons pour la [Gawah Bonga Foundation](https://www.gawahbongafoundation.org/),
+à Dusun Bongak, Desa Tumpak (Lombok Tengah, Indonésie).
+Le donateur choisit un projet : adopter un arbre (10 €, avec un nom ou un mot gravé),
+soutenir un enseignant, construire et équiper l'école, l'éducation des jeunes filles,
+l'aquaponie, ou « là où c'est le plus utile ».
 
 Stack : Next.js 16 (App Router) sur Vercel, Supabase pour la base, Stripe Checkout pour le paiement.
 
@@ -69,7 +71,8 @@ inappropriée de la forêt publique.
 
 ## Modifier le contenu
 
-- Chiffres de la fondation : `src/lib/foundation.ts`
+- Chiffres, adresse et liens de la fondation : `src/lib/foundation.ts` (repris de gawahbongafoundation.org)
+- Logo : `public/logo-gbf.png` (logo officiel, recadré)
 - Projets, prix, montants proposés : `src/lib/projects.ts` (les valeurs marquées « À VALIDER » sont à confirmer)
 - Illustrations : `src/components/illustrations.tsx` (à remplacer par des photos, voir `public/images/LISEZMOI.md`)
 
@@ -82,6 +85,13 @@ inappropriée de la forêt publique.
 4. Les totaux et la forêt sont mis en cache et rafraîchis à chaque don confirmé.
 
 ## Questions ouvertes
+
+- **Canal de don actuel** : le site de la fondation renvoie tous les dons vers un lien PayPal.me personnel.
+  Un compte Stripe au nom d'une entité légale est plus solide pour les donateurs et pour la comptabilité.
+- **Partenaires** : le site de la fondation cite deux ONG partenaires, Sourire à Tous et Pour Deux Mains.
+  L'une d'elles pourrait servir d'association relais pour encaisser en euros.
+- **Chiffres** : le brief disait 80 000 arbres, le site de la fondation dit « 75k+ ». Le site utilise 75 000+.
+- **Jeunes filles et aquaponie** : ces deux projets viennent du brief et n'apparaissent pas sur le site de la fondation.
 
 - **Qui encaisse ?** Le compte Stripe doit appartenir à une entité légale : la fondation en Indonésie,
   ou une association relais en Europe. Ce choix décide aussi des reçus fiscaux.

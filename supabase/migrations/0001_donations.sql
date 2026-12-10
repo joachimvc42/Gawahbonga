@@ -6,7 +6,7 @@ create extension if not exists pgcrypto;
 create table if not exists public.donations (
   id                    uuid primary key default gen_random_uuid(),
   created_at            timestamptz not null default now(),
-  project               text not null check (project in ('arbres', 'ecole', 'filles', 'aquaponie', 'general')),
+  project               text not null check (project in ('arbres', 'enseignants', 'ecole', 'filles', 'aquaponie', 'general')),
   quantity              integer not null default 1 check (quantity between 1 and 500),
   amount_cents          integer not null check (amount_cents > 0),
   currency              text not null default 'eur',

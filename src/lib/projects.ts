@@ -1,11 +1,15 @@
 // Catalogue des projets proposés au don.
 //
-// Les montants marqués « À VALIDER » sont des valeurs de départ :
-// confirmez-les avec la fondation avant la mise en ligne.
+// Les trois premiers reprennent les catégories de don du site de la fondation
+// (Tree Adoption, Teacher Support, School Construction & Equipment).
+// « Jeunes filles » et « Aquaponie » viennent du brief : ils ne figurent pas
+// encore sur gawahbongafoundation.org, à confirmer avec la fondation.
+//
+// Les montants marqués « À VALIDER » sont des valeurs de départ.
 // Le champ `impact` reste vide tant que la fondation n'a pas donné
-// le chiffre exact (par exemple ce que couvre 30 € pour un élève).
+// le chiffre exact (par exemple ce que couvre 50 € pour un enseignant).
 
-export type ProjectSlug = "arbres" | "ecole" | "filles" | "aquaponie" | "general";
+export type ProjectSlug = "arbres" | "enseignants" | "ecole" | "filles" | "aquaponie" | "general";
 
 export type Project = {
   slug: ProjectSlug;
@@ -16,7 +20,7 @@ export type Project = {
   accent: "leaf" | "earth" | "rose" | "lagoon" | "sun";
   /**
    * Don à l'unité (ex. un arbre à 10 €). Si absent, le donateur choisit
-   * un montant libre parmi `presets`.
+   * un montant libre parmi `presetsCents`.
    */
   unit?: {
     priceCents: number;
@@ -34,10 +38,10 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     slug: "arbres",
-    title: "Planter un arbre",
-    short: "10 € plantent un arbre dans la forêt de Bonga, avec le nom ou le mot de votre choix gravé dessus.",
+    title: "Adopter un arbre",
+    short: "10\u00a0€ pour un arbre sur le mont Bonga, avec le nom ou le mot de votre choix gravé dessus.",
     description:
-      "La fondation a planté 80 000 arbres en cinq ans autour de Bonga. Chaque don finance un nouvel arbre. Vous pouvez y faire graver un prénom, un nom ou un mot, qui apparaîtra aussi dans la forêt des donateurs sur ce site.",
+      "Depuis 2021, les familles du village plantent des arbres indigènes en agroforesterie sur le mont Bonga : plus de 75\u00a0000 arbres et 96\u00a0hectares restaurés. Chaque don de 10\u00a0€ finance un arbre. Vous pouvez y faire graver un prénom, un nom ou un mot, qui apparaîtra aussi dans la forêt des donateurs sur ce site.",
     accent: "leaf",
     unit: {
       priceCents: 1000, // 10 € par arbre (proposé par le porteur du projet)
@@ -48,18 +52,27 @@ export const PROJECTS: Project[] = [
     engraving: true,
   },
   {
-    slug: "ecole",
-    title: "Soutenir l'école",
-    short: "L'école de la fondation accueille 400 élèves gratuitement.",
+    slug: "enseignants",
+    title: "Soutenir un enseignant",
+    short: "Pour les enseignants locaux qui font cours aux enfants des villages autour de Gawah Bonga.",
     description:
-      "L'école est gratuite pour ses 400 élèves. Votre don finance son fonctionnement au quotidien.",
+      "Votre don soutient les enseignants locaux et améliore l'accès à l'éducation pour les enfants et les familles autour de Gawah Bonga.",
     accent: "earth",
+    presetsCents: [2000, 5000, 10000, 25000], // À VALIDER
+  },
+  {
+    slug: "ecole",
+    title: "Construire et équiper l'école",
+    short: "Des salles de classe plus sûres et mieux équipées pour les enfants.",
+    description:
+      "Votre don finance la construction, la rénovation et l'équipement des salles de classe, pour que les enfants apprennent dans des locaux sûrs.",
+    accent: "sun",
     presetsCents: [2000, 5000, 10000, 25000], // À VALIDER
   },
   {
     slug: "filles",
     title: "Éducation des jeunes filles",
-    short: "Aider les jeunes filles de Bonga à poursuivre leur scolarité.",
+    short: "Aider les jeunes filles du village à poursuivre leur scolarité.",
     description:
       "La fondation fait de l'éducation des jeunes filles une priorité. Ce fonds leur est réservé.",
     accent: "rose",
@@ -79,7 +92,7 @@ export const PROJECTS: Project[] = [
     title: "Là où c'est le plus utile",
     short: "La fondation affecte votre don au projet qui en a le plus besoin.",
     description:
-      "Vous laissez la fondation décider : arbres, école, bourses ou cultures, selon les besoins du moment.",
+      "Vous laissez la fondation décider : arbres, enseignants, école ou cultures, selon les besoins du moment.",
     accent: "sun",
     presetsCents: [2000, 5000, 10000, 25000],
   },

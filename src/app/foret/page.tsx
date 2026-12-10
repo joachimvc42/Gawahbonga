@@ -43,7 +43,7 @@ async function Forest() {
           {stats.configured ? "Aucun arbre financé pour l'instant." : "La base de données n'est pas encore branchée."}
         </p>
         <Link href="/donner?projet=arbres" className="mt-6 rounded-full bg-forest px-6 py-3 font-semibold text-paper">
-          Planter un arbre · 10 €
+          Adopter un arbre · 10 €
         </Link>
       </div>
     );

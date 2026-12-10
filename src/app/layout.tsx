@@ -10,15 +10,16 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Gawahbonga · Plantez un arbre à Lombok",
-    template: "%s · Gawahbonga",
+    default: "Gawah Bonga Foundation · Adoptez un arbre à Lombok",
+    template: "%s · Gawah Bonga",
   },
   description:
-    "Soutenez la fondation Gawahbonga à Bonga, Lombok : 80 000 arbres plantés en cinq ans, une école gratuite pour 400 élèves. Un arbre coûte 10 €.",
+    "Soutenez la Gawah Bonga Foundation à Lombok : plus de 75 000 arbres plantés sur le mont Bonga depuis 2021 et plus de 400 élèves boursiers. Un arbre coûte 10 €, avec votre nom gravé dessus.",
+  icons: { icon: "/logo-gbf.png" },
   openGraph: {
-    title: "Gawahbonga · Plantez un arbre à Lombok",
+    title: "Gawah Bonga Foundation · Adoptez un arbre à Lombok",
     description:
-      "Un arbre à 10 €, avec votre nom gravé dessus. Ou un don pour l'école, les jeunes filles et l'aquaponie.",
+      "Un arbre à 10 €, avec votre nom gravé dessus. Ou un don pour les enseignants, l'école, les jeunes filles et l'aquaponie.",
     locale: "fr_FR",
     type: "website",
   },

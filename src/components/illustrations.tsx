@@ -80,10 +80,16 @@ export function ProjectIcon({ slug, className }: { slug: string; className?: str
           <path {...common} d="M12 22v-7M12 15c-4 0-7-2.5-7-6.5S8 2 12 2s7 2.5 7 6.5S16 15 12 15ZM12 11l-3-2M12 13l3-2.5" />
         </svg>
       );
-    case "ecole":
+    case "enseignants":
       return (
         <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
           <path {...common} d="M2 9l10-5 10 5-10 5L2 9ZM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6" />
+        </svg>
+      );
+    case "ecole":
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+          <path {...common} d="M3 21h18M5 21V10l7-5 7 5v11M10 21v-5h4v5M8 12h2M14 12h2" />
         </svg>
       );
     case "filles":
