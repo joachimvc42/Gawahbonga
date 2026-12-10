@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Gawahbonga, site de dons
 
-## Getting Started
+Site de dons pour la fondation Gawahbonga, à Bonga (Lombok, Indonésie).
+Le donateur choisit un projet : planter un arbre (10 €, avec un nom ou un mot gravé),
+l'école, l'éducation des jeunes filles, l'aquaponie, ou « là où c'est le plus utile ».
 
-First, run the development server:
+Stack : Next.js 16 (App Router) sur Vercel, Supabase pour la base, Stripe Checkout pour le paiement.
+
+## Pages
+
+| URL | Rôle |
+|---|---|
+| `/` | Accueil : chiffres de la fondation, projets, aperçu de la forêt |
+| `/donner?projet=arbres` | Formulaire de don (projet, montant, gravure) |
+| `/merci` | Remerciement après paiement |
+| `/foret` | Forêt des donateurs : chaque arbre financé et sa gravure |
+| `/admin` | Espace fondation, protégé par mot de passe : arbres à graver, export CSV |
+
+## Lancer en local
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Sans aucune variable, le site tourne en **mode démo** : le formulaire mène directement à la page
+de remerciement, sans paiement ni enregistrement.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Mise en service (environ 30 minutes)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 1. Supabase
 
-## Learn More
+1. Créez un projet sur supabase.com.
+2. SQL Editor > New query : collez `supabase/migrations/0001_donations.sql`, puis Run.
+3. Project Settings > API : copiez l'URL et la clé `service_role` dans `SUPABASE_URL` et
+   `SUPABASE_SERVICE_ROLE_KEY`.
 
-To learn more about Next.js, take a look at the following resources:
+La clé `service_role` reste côté serveur. La table a la RLS activée sans policy : le navigateur n'y a aucun accès.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 2. Stripe
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Créez un compte sur stripe.com, au nom de l'entité qui recevra l'argent (voir « Questions ouvertes »).
+2. Developers > API keys : copiez la clé secrète dans `STRIPE_SECRET_KEY`. Commencez par la clé de test `sk_test_...`.
+3. Developers > Webhooks > Add endpoint :
+   - URL : `https://VOTRE-DOMAINE/api/stripe/webhook`
+   - événements : `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
+     `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.refunded`
+   - copiez le « Signing secret » dans `STRIPE_WEBHOOK_SECRET`.
+4. Settings > Payment methods : activez les moyens voulus (carte, Apple Pay, Google Pay, SEPA, TWINT…).
+   Le site n'impose aucune liste : Stripe affiche ceux qui sont activés.
 
-## Deploy on Vercel
+Carte de test : `4242 4242 4242 4242`, n'importe quelle date future, n'importe quel CVC.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 3. Vercel
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. vercel.com > Add New Project > importez ce dépôt GitHub.
+2. Ajoutez les variables de `.env.example` dans Settings > Environment Variables.
+3. Mettez `NEXT_PUBLIC_SITE_URL` à l'URL du site, puis redéployez.
+
+### 4. Espace fondation
+
+Choisissez un mot de passe dans `ADMIN_PASSWORD`. L'adresse `/admin` demande alors
+l'identifiant `fondation` (ou `ADMIN_USER`) et ce mot de passe. Sans `ADMIN_PASSWORD`, l'espace est fermé.
+
+La vue « À graver » liste les arbres payés et pas encore gravés, avec le texte à graver.
+Le bouton « Marquer gravé » les retire de la liste. « Masquer du site » retire une gravure
+inappropriée de la forêt publique.
+
+## Modifier le contenu
+
+- Chiffres de la fondation : `src/lib/foundation.ts`
+- Projets, prix, montants proposés : `src/lib/projects.ts` (les valeurs marquées « À VALIDER » sont à confirmer)
+- Illustrations : `src/components/illustrations.tsx` (à remplacer par des photos, voir `public/images/LISEZMOI.md`)
+
+## Parcours d'un don
+
+1. Le formulaire envoie le projet, la quantité ou le montant, et la gravure à `/api/checkout`.
+2. Le serveur recalcule le montant, enregistre le don en `pending` dans Supabase et crée une session Stripe Checkout.
+3. Après paiement, Stripe renvoie le donateur sur `/api/checkout/confirm`, qui passe le don en `paid`.
+   Le webhook fait la même chose de son côté, au cas où le donateur ferme l'onglet.
+4. Les totaux et la forêt sont mis en cache et rafraîchis à chaque don confirmé.
+
+## Questions ouvertes
+
+- **Qui encaisse ?** Le compte Stripe doit appartenir à une entité légale : la fondation en Indonésie,
+  ou une association relais en Europe. Ce choix décide aussi des reçus fiscaux.
+- **Prix des autres projets** : seul l'arbre à 10 € est fixé. Les montants proposés pour l'école,
+  les jeunes filles et l'aquaponie sont des valeurs de départ.
+- **Photos** : le site utilise des illustrations en attendant des photos de la fondation.
