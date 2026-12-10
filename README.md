@@ -3,8 +3,10 @@
 Site de dons pour la [Gawah Bonga Foundation](https://www.gawahbongafoundation.org/),
 à Dusun Bongak, Desa Tumpak (Lombok Tengah, Indonésie).
 Le donateur choisit un projet : adopter un arbre (10 €, avec un nom ou un mot gravé),
-soutenir un enseignant, construire et équiper l'école, l'éducation des jeunes filles,
-l'aquaponie, ou « là où c'est le plus utile ».
+la bibliothèque de l'école de la fondation (en construction), soutenir un enseignant,
+l'éducation des jeunes filles, l'aquaponie (projet le plus récent), ou « là où c'est le plus utile ».
+
+Le site existe en français (`/fr`) et en anglais (`/en`).
 
 Stack : Next.js 16 (App Router) sur Vercel, Supabase pour la base, Stripe Checkout pour le paiement.
 
@@ -12,11 +14,16 @@ Stack : Next.js 16 (App Router) sur Vercel, Supabase pour la base, Stripe Checko
 
 | URL | Rôle |
 |---|---|
-| `/` | Accueil : chiffres de la fondation, projets, aperçu de la forêt |
-| `/donner?projet=arbres` | Formulaire de don (projet, montant, gravure) |
-| `/merci` | Remerciement après paiement |
-| `/foret` | Forêt des donateurs : chaque arbre financé et sa gravure |
-| `/admin` | Espace fondation, protégé par mot de passe : arbres à graver, export CSV |
+| `/fr`, `/en` | Accueil : chiffres de la fondation, projets, aperçu de la forêt |
+| `/fr/donner?projet=arbres` | Formulaire de don (projet, montant, gravure) |
+| `/fr/merci` | Remerciement après paiement |
+| `/fr/foret` | Forêt des donateurs : chaque arbre financé et sa gravure |
+| `/admin` | Espace fondation (en français), protégé par mot de passe : arbres à graver, export CSV |
+
+Une adresse sans langue (`/`, `/donner`) redirige vers `/fr` ou `/en` : d'abord selon le dernier
+choix du visiteur (cookie `lang`), sinon selon la langue de son navigateur, avec l'anglais par défaut.
+Le bouton FR/EN de l'en-tête change de langue sur la même page. Stripe Checkout s'affiche
+dans la langue du site.
 
 ## Lancer en local
 
@@ -71,7 +78,8 @@ inappropriée de la forêt publique.
 
 ## Modifier le contenu
 
-- Chiffres, adresse et liens de la fondation : `src/lib/foundation.ts` (repris de gawahbongafoundation.org)
+- Textes du site : `src/i18n/fr.ts` et `src/i18n/en.ts` (mêmes clés ; TypeScript signale une clé manquante en anglais)
+- Chiffres, adresse et liens de la fondation : `src/lib/foundation.ts`
 - Logo : `public/logo-gbf.png` (logo officiel, recadré)
 - Projets, prix, montants proposés : `src/lib/projects.ts` (les valeurs marquées « À VALIDER » sont à confirmer)
 - Illustrations : `src/components/illustrations.tsx` (à remplacer par des photos, voir `public/images/LISEZMOI.md`)
@@ -90,11 +98,15 @@ inappropriée de la forêt publique.
   Un compte Stripe au nom d'une entité légale est plus solide pour les donateurs et pour la comptabilité.
 - **Partenaires** : le site de la fondation cite deux ONG partenaires, Sourire à Tous et Pour Deux Mains.
   L'une d'elles pourrait servir d'association relais pour encaisser en euros.
-- **Chiffres** : le brief disait 80 000 arbres, le site de la fondation dit « 75k+ ». Le site utilise 75 000+.
-- **Jeunes filles et aquaponie** : ces deux projets viennent du brief et n'apparaissent pas sur le site de la fondation.
+- **Chiffres** : le site affiche 80 000+ arbres (le site de la fondation dit encore « 75k+ ») et
+  annonce 6 000 arbres plantés début décembre 2026. À mettre à jour dans `src/lib/foundation.ts`.
+- **Bibliothèque** : les montants proposés (20, 50, 100, 250 €) sont des valeurs de départ ;
+  un coût total ou un objectif chiffré rendrait le projet plus concret.
+- **Jeunes filles** : ce projet vient du brief et n'apparaît pas sur le site de la fondation.
 
 - **Qui encaisse ?** Le compte Stripe doit appartenir à une entité légale : la fondation en Indonésie,
   ou une association relais en Europe. Ce choix décide aussi des reçus fiscaux.
 - **Prix des autres projets** : seul l'arbre à 10 € est fixé. Les montants proposés pour l'école,
   les jeunes filles et l'aquaponie sont des valeurs de départ.
+- **Traduction** : l'anglais a été écrit sans relecture par la fondation.
 - **Photos** : le site utilise des illustrations en attendant des photos de la fondation.

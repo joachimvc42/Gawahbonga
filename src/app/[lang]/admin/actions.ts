@@ -25,7 +25,7 @@ export async function toggleEngraved(formData: FormData) {
     .from("donations")
     .update({ engraved_at: done ? new Date().toISOString() : null })
     .eq("id", id);
-  revalidatePath("/admin");
+  revalidatePath("/[lang]/admin", "page");
 }
 
 export async function toggleHidden(formData: FormData) {
@@ -35,5 +35,5 @@ export async function toggleHidden(formData: FormData) {
   const supabase = await requireAdmin();
   await supabase.from("donations").update({ hidden }).eq("id", id);
   revalidateTag(DONATIONS_TAG, "max");
-  revalidatePath("/admin");
+  revalidatePath("/[lang]/admin", "page");
 }

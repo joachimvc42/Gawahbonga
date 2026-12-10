@@ -2,7 +2,9 @@ import { NextResponse, type NextRequest } from "next/server";
 import { donationInput, resolveDonation } from "@/lib/validation";
 import { getStripe } from "@/lib/stripe";
 import { getSupabase } from "@/lib/supabase";
-import { unitLabel } from "@/lib/projects";
+import { treeLabel } from "@/lib/projects";
+import { dictionaryFor } from "@/i18n/dict";
+import { fmt } from "@/i18n/config";
 
 function siteUrl(request: NextRequest) {
   return process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? new URL(request.url).origin;
@@ -13,13 +15,13 @@ export async function POST(request: NextRequest) {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: "Requête invalide." }, { status: 400 });
+    return NextResponse.json({ error: "invalid" }, { status: 400 });
   }
 
   const parsed = donationInput.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: parsed.error.issues[0]?.message ?? "Données invalides." },
+      { error: parsed.error.issues[0]?.message ?? "invalid" },
       { status: 400 },
     );
   }
@@ -30,7 +32,8 @@ export async function POST(request: NextRequest) {
   }
 
   const base = siteUrl(request);
-  const { project, quantity, amountCents, engraving } = donation;
+  const { project, quantity, amountCents, engraving, lang } = donation;
+  const dict = dictionaryFor(lang);
 
   // 1. Enregistrer le don « en attente » (si Supabase est configuré).
   const supabase = getSupabase();
@@ -53,7 +56,7 @@ export async function POST(request: NextRequest) {
       .single();
     if (error) {
       console.error("[checkout] insert", error.message);
-      return NextResponse.json({ error: "Impossible d'enregistrer le don." }, { status: 500 });
+      return NextResponse.json({ error: "save_failed" }, { status: 500 });
     }
     donationId = data.id;
   }
@@ -68,18 +71,17 @@ export async function POST(request: NextRequest) {
       quantite: String(quantity),
       ...(engraving ? { gravure: engraving } : {}),
     });
-    return NextResponse.json({ url: `${base}/merci?${params}` });
+    return NextResponse.json({ url: `${base}/${lang}/merci?${params}` });
   }
 
   // 3. Créer la session Stripe Checkout. Le montant est calculé côté serveur.
-  const productName = project.unit
-    ? `${project.title} : ${unitLabel(project, quantity)}`
-    : project.title;
+  const title = dict.projects[project.slug].title;
+  const productName = project.unit ? `${title} (${treeLabel(dict.units, quantity)})` : title;
 
   try {
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
-      locale: "fr",
+      locale: lang,
       submit_type: "donate",
       line_items: [
         {
@@ -89,7 +91,7 @@ export async function POST(request: NextRequest) {
             unit_amount: amountCents,
             product_data: {
               name: productName,
-              ...(engraving ? { description: `Gravure : ${engraving}` } : {}),
+              ...(engraving ? { description: fmt(dict.stripe.engraving, { text: engraving }) } : {}),
             },
           },
         },
@@ -100,9 +102,10 @@ export async function POST(request: NextRequest) {
         project: project.slug,
         quantity: String(quantity),
         engraving: engraving ?? "",
+        lang,
       },
-      success_url: `${base}/api/checkout/confirm?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${base}/donner?projet=${project.slug}&annule=1`,
+      success_url: `${base}/api/checkout/confirm?session_id={CHECKOUT_SESSION_ID}&lang=${lang}`,
+      cancel_url: `${base}/${lang}/donner?projet=${project.slug}&annule=1`,
     });
 
     if (supabase && donationId) {
@@ -115,6 +118,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ url: session.url });
   } catch (err) {
     console.error("[checkout] stripe", err);
-    return NextResponse.json({ error: "Le paiement n'a pas pu démarrer." }, { status: 502 });
+    return NextResponse.json({ error: "payment_failed" }, { status: 502 });
   }
 }

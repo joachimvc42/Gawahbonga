@@ -3,17 +3,21 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { TreeGlyph } from "@/components/illustrations";
 import { readCheckoutSession } from "@/lib/donations";
-import { formatEuros, getProject, unitLabel } from "@/lib/projects";
+import { formatEuros, getProject, treeLabel } from "@/lib/projects";
+import { fmt } from "@/i18n/config";
+import { getI18n } from "@/i18n/dictionaries";
+import { href } from "@/i18n/links";
 
-export const metadata: Metadata = {
-  title: "Merci",
-  robots: { index: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { dict } = await getI18n();
+  return { title: dict.thanks.metaTitle, robots: { index: false } };
+}
 
-export default function ThanksPage({ searchParams }: PageProps<"/merci">) {
+export default async function ThanksPage({ searchParams }: PageProps<"/[lang]/merci">) {
+  const { dict } = await getI18n();
   return (
     <div className="mx-auto max-w-2xl px-5 pb-10 pt-14 text-center">
-      <Suspense fallback={<p className="text-muted">Vérification du paiement…</p>}>
+      <Suspense fallback={<p className="text-muted">{dict.thanks.checking}</p>}>
         <ThanksContent searchParams={searchParams} />
       </Suspense>
     </div>
@@ -29,7 +33,9 @@ type Summary = {
   demo: boolean;
 };
 
-async function ThanksContent({ searchParams }: { searchParams: PageProps<"/merci">["searchParams"] }) {
+async function ThanksContent({ searchParams }: { searchParams: PageProps<"/[lang]/merci">["searchParams"] }) {
+  const { locale, dict } = await getI18n();
+  const t = dict.thanks;
   const params = await searchParams;
   const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : undefined);
 
@@ -56,7 +62,7 @@ async function ThanksContent({ searchParams }: { searchParams: PageProps<"/merci
     <>
       {summary?.demo ? (
         <p className="mb-6 rounded-2xl bg-sun/15 px-4 py-3 text-sm text-forest">
-          Mode démo : Stripe n&apos;est pas encore configuré, aucun paiement n&apos;a eu lieu.
+          {t.demo}
         </p>
       ) : null}
 
@@ -71,33 +77,32 @@ async function ThanksContent({ searchParams }: { searchParams: PageProps<"/merci
         </div>
       </div>
 
-      <h1 className="font-display mt-6 text-4xl font-semibold text-forest sm:text-5xl">Merci.</h1>
+      <h1 className="font-display mt-6 text-4xl font-semibold text-forest sm:text-5xl">{t.title}</h1>
 
       {summary && project ? (
         <p className="mt-4 text-lg leading-relaxed text-muted">
-          Votre don de{" "}
-          <strong className="text-forest">{formatEuros(summary.amountCents)}</strong>
-          {isTree ? <> finance {unitLabel(project, summary.quantity)}</> : <> va au projet « {project.title} »</>}
-          {summary.paid ? "." : ", en attente de confirmation par votre banque."}
+          {t.yourDonation} <strong className="text-forest">{formatEuros(summary.amountCents, locale)}</strong>{" "}
+          {isTree
+            ? fmt(t.funds, { trees: treeLabel(dict.units, summary.quantity) })
+            : fmt(t.goesTo, { project: dict.projects[project.slug].title })}
+          {summary.paid ? "." : t.pending}
         </p>
       ) : (
-        <p className="mt-4 text-lg text-muted">Votre don a bien été transmis à la Gawah Bonga Foundation.</p>
+        <p className="mt-4 text-lg text-muted">{t.fallback}</p>
       )}
 
       {isTree ? (
         <p className="mt-3 text-muted">
-          {summary?.demo
-            ? "Une fois les paiements activés, chaque arbre financé apparaîtra dans la forêt des donateurs."
-            : "Votre arbre apparaîtra dans la forêt des donateurs dès que le paiement est confirmé."}
+          {summary?.demo ? t.treeDemo : t.treeLive}
         </p>
       ) : null}
 
       <div className="mt-10 flex flex-wrap justify-center gap-3">
-        <Link href="/foret" className="rounded-full bg-forest px-6 py-3 font-semibold text-paper hover:bg-forest-2">
-          Voir la forêt
+        <Link href={href(locale, "/foret")} className="rounded-full bg-forest px-6 py-3 font-semibold text-paper hover:bg-forest-2">
+          {t.seeForest}
         </Link>
-        <Link href="/" className="rounded-full border border-forest/25 px-6 py-3 font-semibold text-forest hover:bg-sand">
-          Retour à l&apos;accueil
+        <Link href={href(locale, "/")} className="rounded-full border border-forest/25 px-6 py-3 font-semibold text-forest hover:bg-sand">
+          {t.home}
         </Link>
       </div>
     </>

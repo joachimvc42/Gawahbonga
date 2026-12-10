@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { getSupabase, type DonationRow } from "@/lib/supabase";
-import { formatEuros, getProject } from "@/lib/projects";
+import { formatEuros, type ProjectSlug } from "@/lib/projects";
+import { fr } from "@/i18n/fr";
 import { toggleEngraved, toggleHidden } from "./actions";
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 
 const dtf = new Intl.DateTimeFormat("fr-FR", { dateStyle: "short", timeStyle: "short" });
 
-export default function AdminPage({ searchParams }: PageProps<"/admin">) {
+export default function AdminPage({ searchParams }: PageProps<"/[lang]/admin">) {
   return (
     <div className="mx-auto max-w-6xl px-5 pb-10 pt-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -20,6 +21,7 @@ export default function AdminPage({ searchParams }: PageProps<"/admin">) {
           <h1 className="font-display text-4xl font-semibold text-forest">Espace fondation</h1>
           <p className="mt-2 text-muted">Dons reçus et arbres à graver.</p>
         </div>
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- téléchargement CSV (Route Handler), pas une page */}
         <a
           href="/admin/export"
           className="rounded-full border border-forest/25 px-5 py-2.5 text-sm font-semibold text-forest hover:bg-sand"
@@ -40,7 +42,7 @@ const VIEWS = {
   tous: "Tous (y compris en attente)",
 } as const;
 
-async function AdminContent({ searchParams }: { searchParams: PageProps<"/admin">["searchParams"] }) {
+async function AdminContent({ searchParams }: { searchParams: PageProps<"/[lang]/admin">["searchParams"] }) {
   await connection();
   const params = await searchParams;
   const view = (typeof params.vue === "string" && params.vue in VIEWS ? params.vue : "graver") as keyof typeof VIEWS;
@@ -70,7 +72,7 @@ async function AdminContent({ searchParams }: { searchParams: PageProps<"/admin"
         {Object.entries(VIEWS).map(([key, label]) => (
           <a
             key={key}
-            href={`/admin?vue=${key}`}
+            href={`?vue=${key}`}
             className={`rounded-full px-4 py-2 font-medium ${key === view ? "bg-forest text-paper" : "bg-sand text-forest"}`}
           >
             {label}
@@ -107,7 +109,7 @@ async function AdminContent({ searchParams }: { searchParams: PageProps<"/admin"
               <tr key={r.id} className={`border-t border-line align-top ${r.hidden ? "opacity-50" : ""}`}>
                 <td className="whitespace-nowrap px-4 py-3">{dtf.format(new Date(r.paid_at ?? r.created_at))}</td>
                 <td className="px-4 py-3">
-                  {getProject(r.project)?.title ?? r.project}
+                  {fr.projects[r.project as ProjectSlug]?.title ?? r.project}
                   {r.project === "arbres" ? <span className="block text-xs text-muted">{r.quantity} arbre(s)</span> : null}
                 </td>
                 <td className="whitespace-nowrap px-4 py-3 font-medium">{formatEuros(r.amount_cents)}</td>

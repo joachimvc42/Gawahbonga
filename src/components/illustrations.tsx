@@ -89,7 +89,7 @@ export function ProjectIcon({ slug, className }: { slug: string; className?: str
     case "ecole":
       return (
         <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-          <path {...common} d="M3 21h18M5 21V10l7-5 7 5v11M10 21v-5h4v5M8 12h2M14 12h2" />
+          <path {...common} d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5c-.8 0-1.5.6-1.5 1.4V5.5ZM20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5.6 1.5 1.4V5.5ZM11 19c0 .6.4 1 1 1s1-.4 1-1" />
         </svg>
       );
     case "filles":

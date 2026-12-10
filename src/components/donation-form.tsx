@@ -9,17 +9,30 @@ import {
   PROJECTS,
   formatEuros,
   getProject,
-  unitLabel,
+  treeLabel,
   type ProjectSlug,
 } from "@/lib/projects";
+import { fmt, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/fr";
 import { ProjectIcon, TreeGlyph } from "./illustrations";
 
 type Props = {
+  locale: Locale;
+  t: Pick<Dictionary, "form" | "errors" | "units" | "projects">;
   initialProject?: string;
   cancelled?: boolean;
 };
 
-export function DonationForm({ initialProject, cancelled }: Props) {
+export function DonationForm({ locale, t, initialProject, cancelled }: Props) {
+  const f = t.form;
+  const eur = (cents: number) => formatEuros(cents, locale);
+  const errorText = (code: string | undefined) => {
+    const template = (code && t.errors[code as keyof Dictionary["errors"]]) || t.errors.generic;
+    return fmt(template, {
+      min: eur(MIN_AMOUNT_CENTS),
+      max: code === "quantity_max" ? MAX_TREES : code === "engraving_long" ? ENGRAVING_MAX : eur(MAX_AMOUNT_CENTS),
+    });
+  };
   const [slug, setSlug] = useState<ProjectSlug>(getProject(initialProject)?.slug ?? "arbres");
   const project = getProject(slug)!;
 
@@ -54,7 +67,7 @@ export function DonationForm({ initialProject, cancelled }: Props) {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!amountValid) {
-      setError(`Le montant doit être compris entre ${formatEuros(MIN_AMOUNT_CENTS)} et ${formatEuros(MAX_AMOUNT_CENTS)}.`);
+      setError(fmt(f.range, { min: eur(MIN_AMOUNT_CENTS), max: eur(MAX_AMOUNT_CENTS) }));
       return;
     }
     setPending(true);
@@ -71,13 +84,14 @@ export function DonationForm({ initialProject, cancelled }: Props) {
           donorName: donorName.trim() || undefined,
           message: message.trim() || undefined,
           isPublic,
+          lang: locale,
         }),
       });
       const data = (await res.json()) as { url?: string; error?: string };
-      if (!res.ok || !data.url) throw new Error(data.error ?? "Une erreur est survenue.");
+      if (!res.ok || !data.url) throw new Error(data.error);
       window.location.assign(data.url);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Une erreur est survenue.");
+      setError(errorText(err instanceof Error ? err.message : undefined));
       setPending(false);
     }
   }
@@ -87,13 +101,13 @@ export function DonationForm({ initialProject, cancelled }: Props) {
       <div className="space-y-10">
         {cancelled ? (
           <p className="rounded-2xl bg-sand px-5 py-4 text-sm text-forest">
-            Paiement annulé : rien n&apos;a été prélevé. Vous pouvez reprendre votre don ci-dessous.
+            {f.cancelled}
           </p>
         ) : null}
 
         {/* 1. Projet */}
         <fieldset>
-          <legend className="font-display text-2xl font-semibold text-forest">1. Le projet</legend>
+          <legend className="font-display text-2xl font-semibold text-forest">{f.stepProject}</legend>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {PROJECTS.map((p) => {
               const active = p.slug === slug;
@@ -119,23 +133,22 @@ export function DonationForm({ initialProject, cancelled }: Props) {
                     <ProjectIcon slug={p.slug} className="h-5 w-5" />
                   </span>
                   <span>
-                    <span className="block font-semibold text-forest">{p.title}</span>
+                    <span className="block font-semibold text-forest">{t.projects[p.slug].title}</span>
                     <span className="mt-0.5 block text-sm leading-snug text-muted">
-                      {p.unit ? `${formatEuros(p.unit.priceCents)} par ${p.unit.singular}` : "Montant libre"}
+                      {p.unit ? fmt(f.perUnit, { price: eur(p.unit.priceCents), unit: t.units.tree.one }) : f.freeAmount}
                     </span>
                   </span>
                 </label>
               );
             })}
           </div>
-          <p className="mt-4 text-sm leading-relaxed text-muted">{project.description}</p>
-          {project.impact ? <p className="mt-2 text-sm font-medium text-forest">{project.impact}</p> : null}
+          <p className="mt-4 text-sm leading-relaxed text-muted">{t.projects[slug].description}</p>
         </fieldset>
 
         {/* 2. Montant */}
         <fieldset>
           <legend className="font-display text-2xl font-semibold text-forest">
-            2. {project.unit ? "Le nombre d'arbres" : "Le montant"}
+            {project.unit ? f.stepTrees : f.stepAmount}
           </legend>
           {project.unit ? (
             <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -149,11 +162,11 @@ export function DonationForm({ initialProject, cancelled }: Props) {
                     quantity === n ? "border-forest bg-forest text-paper" : "border-line bg-white text-forest hover:border-forest/40"
                   }`}
                 >
-                  {unitLabel(project, n)}
+                  {treeLabel(t.units, n)}
                 </button>
               ))}
               <label className="flex items-center gap-2 text-sm text-muted">
-                ou
+                {f.or}
                 <input
                   type="number"
                   min={1}
@@ -161,7 +174,7 @@ export function DonationForm({ initialProject, cancelled }: Props) {
                   value={quantity}
                   onChange={(e) => setQuantity(Math.max(1, Math.min(MAX_TREES, Number(e.target.value) || 1)))}
                   className="w-20 rounded-xl border border-line bg-white px-3 py-2 text-forest"
-                  aria-label="Nombre d'arbres"
+                  aria-label={f.treeCount}
                 />
               </label>
             </div>
@@ -182,19 +195,19 @@ export function DonationForm({ initialProject, cancelled }: Props) {
                       : "border-line bg-white text-forest hover:border-forest/40"
                   }`}
                 >
-                  {formatEuros(c)}
+                  {eur(c)}
                 </button>
               ))}
               <label className="flex items-center gap-2 text-sm text-muted">
-                autre
+                {f.other}
                 <span className="relative">
                   <input
                     inputMode="decimal"
-                    placeholder="Montant"
+                    placeholder={f.amountPlaceholder}
                     value={customAmount}
                     onChange={(e) => setCustomAmount(e.target.value.replace(/[^\d.,]/g, ""))}
                     className="w-28 rounded-xl border border-line bg-white py-2 pl-3 pr-7 text-forest"
-                    aria-label="Autre montant en euros"
+                    aria-label={f.otherAmount}
                   />
                   <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-forest">€</span>
                 </span>
@@ -206,16 +219,16 @@ export function DonationForm({ initialProject, cancelled }: Props) {
         {/* 3. Gravure */}
         {project.engraving ? (
           <fieldset>
-            <legend className="font-display text-2xl font-semibold text-forest">3. Le texte gravé</legend>
+            <legend className="font-display text-2xl font-semibold text-forest">{f.stepEngraving}</legend>
             <p className="mt-2 text-sm text-muted">
-              Un prénom, un nom, une date ou un mot. {quantity > 1 ? `Le même texte sera gravé sur vos ${quantity} arbres.` : ""}
+              {f.engravingHelp} {quantity > 1 ? fmt(f.engravingSame, { n: quantity }) : ""}
             </p>
             <div className="mt-4 flex items-center gap-3">
               <input
                 value={engraving}
                 maxLength={ENGRAVING_MAX}
                 onChange={(e) => setEngraving(e.target.value)}
-                placeholder="Ex. Pour Lina, 2026"
+                placeholder={f.engravingPlaceholder}
                 className="w-full rounded-xl border border-line bg-white px-4 py-3 text-forest"
                 aria-describedby="engraving-count"
               />
@@ -229,11 +242,11 @@ export function DonationForm({ initialProject, cancelled }: Props) {
         {/* 4. Donateur */}
         <fieldset>
           <legend className="font-display text-2xl font-semibold text-forest">
-            {project.engraving ? "4." : "3."} Vous
+            {fmt(f.stepYou, { n: project.engraving ? 4 : 3 })}
           </legend>
           <div className="mt-4 grid gap-4">
             <label className="grid gap-1.5 text-sm font-medium text-forest">
-              Votre nom (facultatif)
+              {f.name}
               <input
                 value={donorName}
                 maxLength={60}
@@ -243,7 +256,7 @@ export function DonationForm({ initialProject, cancelled }: Props) {
               />
             </label>
             <label className="grid gap-1.5 text-sm font-medium text-forest">
-              Un message pour la fondation (facultatif)
+              {f.message}
               <textarea
                 value={message}
                 maxLength={280}
@@ -259,10 +272,10 @@ export function DonationForm({ initialProject, cancelled }: Props) {
                 onChange={(e) => setIsPublic(e.target.checked)}
                 className="mt-0.5 h-4 w-4 accent-[var(--color-forest)]"
               />
-              Afficher mon nom dans la forêt des donateurs. Décoché, seul le texte gravé apparaît.
+              {f.public}
             </label>
             <p className="text-xs text-muted">
-              Votre adresse e-mail est demandée à l&apos;étape du paiement, pour le reçu.
+              {f.email}
             </p>
           </div>
         </fieldset>
@@ -276,7 +289,7 @@ export function DonationForm({ initialProject, cancelled }: Props) {
               <div className="relative flex flex-col items-center">
                 <TreeGlyph className="h-36 w-28" hue={2} />
                 <span className="font-display absolute top-[62%] w-max max-w-[10rem] -translate-y-1/2 rounded bg-[#f4e4c8] px-2 py-1 text-center text-sm font-semibold leading-tight text-[#5a3d22] shadow ring-1 ring-[#c9a978]">
-                  {engraving.trim() || "Votre texte"}
+                  {engraving.trim() || f.yourText}
                 </span>
               </div>
             ) : (
@@ -286,14 +299,14 @@ export function DonationForm({ initialProject, cancelled }: Props) {
             )}
           </div>
           <div className="p-6">
-            <p className="text-sm text-muted">{project.title}</p>
-            {project.unit ? <p className="font-semibold text-forest">{unitLabel(project, quantity)}</p> : null}
+            <p className="text-sm text-muted">{t.projects[slug].title}</p>
+            {project.unit ? <p className="font-semibold text-forest">{treeLabel(t.units, quantity)}</p> : null}
             <p className="font-display mt-2 text-4xl font-semibold text-forest">
-              {formatEuros(Math.max(totalCents, 0))}
+              {eur(Math.max(totalCents, 0))}
             </p>
             {!amountValid ? (
               <p className="mt-1 text-xs text-muted">
-                Entre {formatEuros(MIN_AMOUNT_CENTS)} et {formatEuros(MAX_AMOUNT_CENTS)}.
+                {fmt(f.range, { min: eur(MIN_AMOUNT_CENTS), max: eur(MAX_AMOUNT_CENTS) })}
               </p>
             ) : null}
             {error ? (
@@ -306,9 +319,9 @@ export function DonationForm({ initialProject, cancelled }: Props) {
               disabled={pending || !amountValid}
               className="mt-5 w-full rounded-full bg-forest px-6 py-3.5 font-semibold text-paper shadow-sm transition hover:bg-forest-2 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {pending ? "Redirection vers le paiement…" : `Donner ${amountValid ? formatEuros(totalCents) : ""}`}
+              {pending ? f.pending : fmt(f.submit, { amount: amountValid ? eur(totalCents) : "" })}
             </button>
-            <p className="mt-3 text-center text-xs text-muted">Paiement sécurisé par Stripe</p>
+            <p className="mt-3 text-center text-xs text-muted">{f.secure}</p>
           </div>
         </div>
       </aside>

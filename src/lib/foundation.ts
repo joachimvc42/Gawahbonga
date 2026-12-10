@@ -10,11 +10,12 @@ export const FOUNDATION = {
   mountain: "mont Bonga",
   regency: "Lombok Tengah",
   island: "Lombok",
-  country: "Indonésie",
-  address: "Dusun Bongak, Desa Tumpak, Kecamatan Pujut, Lombok Tengah, NTB, Indonésie",
+  country: "Indonesia",
+  address: "Dusun Bongak, Desa Tumpak, Kecamatan Pujut, Lombok Tengah, NTB, Indonesia",
 
-  // « 75k+ » sur leur site. Le brief initial disait 80 000 : à confirmer avec la fondation.
-  treesPlanted: 75_000,
+  // Leur site affiche « 75k+ » ; 6 000 arbres plantés début décembre 2026 (info du porteur du projet).
+  treesPlanted: 80_000,
+  latestPlanting: { trees: 6_000, month: "2026-12" },
   hectaresRestored: 96,
   scholarshipStudents: 400,
   youthEducated: 500,

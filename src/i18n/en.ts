@@ -1,0 +1,195 @@
+import type { Dictionary } from "./fr";
+
+// English copy. {keys} in braces are replaced at render time.
+export const en: Dictionary = {
+  meta: {
+    title: "Gawah Bonga Foundation · Adopt a tree in Lombok",
+    titleTemplate: "%s · Gawah Bonga",
+    description:
+      "Support the Gawah Bonga Foundation in Lombok: more than 80,000 trees planted on Mount Bonga since 2021, more than 400 students on scholarships and a school that is building its library. A tree costs €10, with your name engraved on it.",
+    ogDescription:
+      "A tree for €10, with your name engraved on it. Or give to the school library, teachers, girls' education and aquaponics.",
+    ogLocale: "en_GB",
+  },
+  nav: {
+    home: "Gawah Bonga Foundation, home",
+    projects: "Projects",
+    forest: "The forest",
+    donate: "Donate",
+    switchTo: "Français",
+    switchLabel: "Lire cette page en français",
+  },
+  footer: {
+    about:
+      "Gawah means forest: the forest of Mount Bonga, which the people of Dusun Bongak have been replanting since {since}. Founded by {founder}.",
+    donate: "Donate",
+    foundation: "The foundation",
+    forest: "The donors' forest",
+    secure: "Payments secured by Stripe. This site never stores card details.",
+  },
+  home: {
+    eyebrow: "{name} · Desa Tumpak, Lombok",
+    title: "Plant a tree in Lombok and have your name engraved on it.",
+    intro:
+      "Since {since}, families in Dusun Bongak have planted more than {trees} trees on Mount Bonga. The foundation has awarded scholarships to more than {students} students, some of whom now study at university. For €10 you add a tree to the forest, engraved with the name or word of your choice.",
+    news: "Early December 2026: {trees} trees planted in one week.",
+    ctaTree: "Adopt a tree · €10",
+    ctaProjects: "See the other projects",
+    stats: {
+      trees: "trees planted since {since}",
+      hectares: "of forest and land restored",
+      scholarships: "students on scholarships",
+      youth: "young people trained",
+      funded: "trees funded on this site",
+    },
+    projectsTitle: "Choose what you fund",
+    projectsIntro:
+      "Every donation goes to the project you pick. If you have no preference, the foundation uses it where the need is most pressing.",
+    flagship: "Flagship project",
+    treePrice: "{price} per tree, engraving included",
+    yourName: "Your name",
+    donateToProject: "Give to this project",
+    isNew: "New",
+    stepsTitle: "What happens after you give",
+    steps: [
+      ["You choose", "a project, an amount and, for a tree, the text to engrave (30 characters at most)."],
+      ["You pay", "by card or another method offered by Stripe. This site never sees your bank details."],
+      ["The foundation receives", "the list of trees to plant and their engravings, in its private dashboard."],
+      ["Your tree appears", "in the donors' forest, unless you prefer to stay anonymous."],
+    ],
+    forestTitle: "The donors' forest",
+    forestIntro: "The latest trees funded, with the word each donor chose to engrave.",
+    forestAll: "See the whole forest",
+    forestEmptyTitle: "No engraved trees yet.",
+    forestEmptyText: "The first engraved name will appear here.",
+    forestEmptyCta: "Adopt the first tree",
+  },
+  donate: {
+    metaTitle: "Donate",
+    metaDescription:
+      "Adopt a tree for €10 with your name engraved, or support the school library, teachers, girls' education and aquaponics in Lombok.",
+    title: "Donate",
+    intro:
+      "Pick a project, then continue to the secure payment page. The full amount goes to the project you chose, minus transaction fees.",
+  },
+  form: {
+    cancelled: "Payment cancelled: nothing was charged. You can resume your donation below.",
+    stepProject: "1. The project",
+    stepTrees: "2. Number of trees",
+    stepAmount: "2. Amount",
+    stepEngraving: "3. Engraving",
+    stepYou: "{n}. About you",
+    perUnit: "{price} per {unit}",
+    freeAmount: "Any amount",
+    or: "or",
+    other: "other",
+    treeCount: "Number of trees",
+    amountPlaceholder: "Amount",
+    otherAmount: "Other amount in euros",
+    engravingHelp: "A first name, a full name, a date or a word.",
+    engravingSame: "The same text will be engraved on your {n} trees.",
+    engravingPlaceholder: "e.g. For Lina, 2026",
+    yourText: "Your text",
+    name: "Your name (optional)",
+    message: "A message for the foundation (optional)",
+    public: "Show my name in the donors' forest. If unticked, only the engraving is shown.",
+    email: "Your email address is requested on the payment page, for your receipt.",
+    range: "Between {min} and {max}.",
+    submit: "Give {amount}",
+    pending: "Redirecting to payment…",
+    secure: "Secure payment by Stripe",
+  },
+  errors: {
+    generic: "Something went wrong.",
+    invalid: "Invalid data.",
+    unknown_project: "Unknown project.",
+    amount_missing: "Please enter an amount.",
+    amount_min: "Minimum amount: {min}.",
+    amount_max: "Maximum amount: {max}.",
+    quantity_min: "At least one tree.",
+    quantity_max: "{max} trees at most per donation.",
+    engraving_long: "The engraving is limited to {max} characters.",
+    engraving_chars: "The engraving contains characters that are not allowed.",
+    name_long: "Name too long.",
+    name_chars: "The name contains characters that are not allowed.",
+    message_long: "Message too long (280 characters).",
+    save_failed: "The donation could not be saved.",
+    payment_failed: "The payment could not be started.",
+  },
+  thanks: {
+    metaTitle: "Thank you",
+    checking: "Checking your payment…",
+    demo: "Demo mode: Stripe is not set up yet, no payment took place.",
+    title: "Thank you.",
+    yourDonation: "Your donation of",
+    funds: "funds {trees}",
+    goesTo: "goes to “{project}”",
+    pending: ", awaiting confirmation from your bank.",
+    fallback: "Your donation has been passed on to the Gawah Bonga Foundation.",
+    treeDemo: "Once payments are live, every funded tree will appear in the donors' forest.",
+    treeLive: "Your tree will appear in the donors' forest as soon as the payment is confirmed.",
+    seeForest: "See the forest",
+    home: "Back to home",
+  },
+  forest: {
+    metaTitle: "The donors' forest",
+    metaDescription: "Every tree funded on this site, with the name or word its donor chose to engrave.",
+    title: "The donors' forest",
+    intro:
+      "Every tree funded on this site, with its engraving. Donors who asked to stay anonymous appear with their engraving only.",
+    emptyTitle: "The forest is waiting for its first tree.",
+    emptyNoDb: "The database is not connected yet.",
+    emptyNone: "No trees funded yet.",
+    cta: "Adopt a tree · €10",
+    summary: "{trees} trees funded by {donations} donations",
+    noEngraving: "Tree without engraving",
+    offeredBy: "given by {name}",
+  },
+  notFound: {
+    title: "Page not found",
+    text: "This page does not exist or has moved.",
+    home: "Back to home",
+  },
+  units: {
+    tree: { one: "tree", other: "trees" },
+  },
+  projects: {
+    arbres: {
+      title: "Adopt a tree",
+      short: "€10 for a tree on Mount Bonga, engraved with the name or word of your choice.",
+      description:
+        "Since 2021, village families have been planting native trees in agroforestry plots on Mount Bonga: more than 80,000 trees and 96 hectares restored. Each €10 donation funds one tree. You can have a first name, a full name or a word engraved on it, and it will also appear in the donors' forest on this site.",
+    },
+    enseignants: {
+      title: "Support a teacher",
+      short: "For the local teachers who teach children in the villages around Gawah Bonga.",
+      description:
+        "Your donation supports local teachers and improves access to education for children and families around Gawah Bonga.",
+    },
+    ecole: {
+      title: "The school library",
+      short: "The foundation runs its own school for young people from the village, and is building a library there right now.",
+      description:
+        "Besides scholarships, the foundation runs its own school for young people. A library is under construction there: your donation pays for the building work and the equipment.",
+    },
+    filles: {
+      title: "Girls' education",
+      short: "Help the village girls stay in school.",
+      description: "The foundation makes girls' education a priority. This fund is reserved for them.",
+    },
+    aquaponie: {
+      title: "Fish and salad greens",
+      short: "The newest project: the fish feed the greens, and the greens clean the water for the fish.",
+      description:
+        "This is the foundation's latest project. In the tank, fish waste fertilises the salad greens, and the roots of the greens clean the water that flows back to the fish. Your donation pays for tanks, fingerlings and seeds.",
+    },
+    general: {
+      title: "Where it's needed most",
+      short: "The foundation assigns your donation to the project that needs it most.",
+      description: "You let the foundation decide: trees, the library, teachers or crops, depending on current needs.",
+    },
+  },
+  stripe: {
+    engraving: "Engraving: {text}",
+  },
+};

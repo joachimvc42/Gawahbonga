@@ -1,0 +1,195 @@
+// Textes français du site. Les {clés} entre accolades sont remplacées à l'affichage.
+export const fr = {
+  meta: {
+    title: "Gawah Bonga Foundation · Adoptez un arbre à Lombok",
+    titleTemplate: "%s · Gawah Bonga",
+    description:
+      "Soutenez la Gawah Bonga Foundation à Lombok : plus de 80\u00a0000 arbres plantés sur le mont Bonga depuis 2021, plus de 400 élèves boursiers et une école qui construit sa bibliothèque. Un arbre coûte 10\u00a0€, avec votre nom gravé dessus.",
+    ogDescription:
+      "Un arbre à 10\u00a0€, avec votre nom gravé dessus. Ou un don pour la bibliothèque de l'école, les enseignants, les jeunes filles et l'aquaponie.",
+    ogLocale: "fr_FR",
+  },
+  nav: {
+    home: "Gawah Bonga Foundation, accueil",
+    projects: "Projets",
+    forest: "La forêt",
+    donate: "Donner",
+    switchTo: "English",
+    switchLabel: "Read this page in English",
+  },
+  footer: {
+    about:
+      "Gawah veut dire forêt : celle du mont Bonga, que les habitants de Dusun Bongak reboisent depuis {since}. Fondation créée par {founder}.",
+    donate: "Donner",
+    foundation: "La fondation",
+    forest: "La forêt des donateurs",
+    secure: "Paiements sécurisés par Stripe. Le site n'enregistre aucune donnée bancaire.",
+  },
+  home: {
+    eyebrow: "{name} · Desa Tumpak, Lombok",
+    title: "Plantez un arbre à Lombok et gravez-y votre nom.",
+    intro:
+      "Depuis {since}, les familles de Dusun Bongak ont planté plus de {trees} arbres sur le mont Bonga. La fondation a attribué des bourses à plus de {students} élèves, dont certains étudient aujourd'hui à l'université. Pour 10\u00a0€, vous ajoutez un arbre à la forêt, avec le nom ou le mot de votre choix.",
+    news: "Début décembre 2026 : {trees} arbres plantés en une semaine.",
+    ctaTree: "Adopter un arbre · 10\u00a0€",
+    ctaProjects: "Voir les autres projets",
+    stats: {
+      trees: "arbres plantés depuis {since}",
+      hectares: "de forêt et de terres restaurés",
+      scholarships: "élèves boursiers",
+      youth: "jeunes formés",
+      funded: "arbres financés sur ce site",
+    },
+    projectsTitle: "Choisissez ce que vous financez",
+    projectsIntro:
+      "Chaque don est affecté au projet choisi. Si vous n'avez pas de préférence, la fondation l'utilise là où le besoin est le plus pressant.",
+    flagship: "Le projet phare",
+    treePrice: "{price} l'arbre, gravure comprise",
+    yourName: "Votre nom",
+    donateToProject: "Donner pour ce projet",
+    isNew: "Nouveau",
+    stepsTitle: "Ce qui se passe après votre don",
+    steps: [
+      ["Vous choisissez", "un projet, un montant et, pour un arbre, le texte à graver (30 caractères au plus)."],
+      ["Vous payez", "par carte ou par un autre moyen proposé par Stripe. Le site ne voit jamais vos données bancaires."],
+      ["La fondation reçoit", "la liste des arbres à planter avec leur gravure, depuis son espace réservé."],
+      ["Votre arbre apparaît", "dans la forêt des donateurs, sauf si vous préférez rester anonyme."],
+    ] as [string, string][],
+    forestTitle: "La forêt des donateurs",
+    forestIntro: "Les derniers arbres financés, avec le mot gravé par chaque donateur.",
+    forestAll: "Toute la forêt",
+    forestEmptyTitle: "Aucun arbre gravé pour l'instant.",
+    forestEmptyText: "Le premier nom gravé apparaîtra ici.",
+    forestEmptyCta: "Adopter le premier arbre",
+  },
+  donate: {
+    metaTitle: "Faire un don",
+    metaDescription:
+      "Adoptez un arbre à 10\u00a0€ avec votre nom gravé, ou soutenez la bibliothèque de l'école, les enseignants, les jeunes filles et l'aquaponie à Lombok.",
+    title: "Faire un don",
+    intro:
+      "Choisissez un projet, puis vous passez au paiement sécurisé. Tout le montant est affecté au projet choisi, hors frais de transaction.",
+  },
+  form: {
+    cancelled: "Paiement annulé : rien n'a été prélevé. Vous pouvez reprendre votre don ci-dessous.",
+    stepProject: "1. Le projet",
+    stepTrees: "2. Le nombre d'arbres",
+    stepAmount: "2. Le montant",
+    stepEngraving: "3. Le texte gravé",
+    stepYou: "{n}. Vous",
+    perUnit: "{price} par {unit}",
+    freeAmount: "Montant libre",
+    or: "ou",
+    other: "autre",
+    treeCount: "Nombre d'arbres",
+    amountPlaceholder: "Montant",
+    otherAmount: "Autre montant en euros",
+    engravingHelp: "Un prénom, un nom, une date ou un mot.",
+    engravingSame: "Le même texte sera gravé sur vos {n} arbres.",
+    engravingPlaceholder: "Ex. Pour Lina, 2026",
+    yourText: "Votre texte",
+    name: "Votre nom (facultatif)",
+    message: "Un message pour la fondation (facultatif)",
+    public: "Afficher mon nom dans la forêt des donateurs. Décoché, seul le texte gravé apparaît.",
+    email: "Votre adresse e-mail est demandée à l'étape du paiement, pour le reçu.",
+    range: "Entre {min} et {max}.",
+    submit: "Donner {amount}",
+    pending: "Redirection vers le paiement…",
+    secure: "Paiement sécurisé par Stripe",
+  },
+  errors: {
+    generic: "Une erreur est survenue.",
+    invalid: "Données invalides.",
+    unknown_project: "Projet inconnu.",
+    amount_missing: "Indiquez un montant.",
+    amount_min: "Montant minimum : {min}.",
+    amount_max: "Montant maximum : {max}.",
+    quantity_min: "Au moins un arbre.",
+    quantity_max: "{max} arbres au plus par don.",
+    engraving_long: "La gravure fait {max} caractères au plus.",
+    engraving_chars: "La gravure contient des caractères non autorisés.",
+    name_long: "Nom trop long.",
+    name_chars: "Le nom contient des caractères non autorisés.",
+    message_long: "Message trop long (280 caractères).",
+    save_failed: "Impossible d'enregistrer le don.",
+    payment_failed: "Le paiement n'a pas pu démarrer.",
+  },
+  thanks: {
+    metaTitle: "Merci",
+    checking: "Vérification du paiement…",
+    demo: "Mode démo : Stripe n'est pas encore configuré, aucun paiement n'a eu lieu.",
+    title: "Merci.",
+    yourDonation: "Votre don de",
+    funds: "finance {trees}",
+    goesTo: "va au projet « {project} »",
+    pending: ", en attente de confirmation par votre banque.",
+    fallback: "Votre don a bien été transmis à la Gawah Bonga Foundation.",
+    treeDemo: "Une fois les paiements activés, chaque arbre financé apparaîtra dans la forêt des donateurs.",
+    treeLive: "Votre arbre apparaîtra dans la forêt des donateurs dès que le paiement est confirmé.",
+    seeForest: "Voir la forêt",
+    home: "Retour à l'accueil",
+  },
+  forest: {
+    metaTitle: "La forêt des donateurs",
+    metaDescription: "Chaque arbre financé sur ce site, avec le nom ou le mot gravé par son donateur.",
+    title: "La forêt des donateurs",
+    intro:
+      "Chaque arbre financé sur ce site, avec le texte gravé. Les donateurs qui l'ont demandé n'apparaissent qu'avec leur gravure, sans leur nom.",
+    emptyTitle: "La forêt attend son premier arbre.",
+    emptyNoDb: "La base de données n'est pas encore branchée.",
+    emptyNone: "Aucun arbre financé pour l'instant.",
+    cta: "Adopter un arbre · 10\u00a0€",
+    summary: "{trees} arbres financés par {donations} dons",
+    noEngraving: "Arbre sans gravure",
+    offeredBy: "offert par {name}",
+  },
+  notFound: {
+    title: "Page introuvable",
+    text: "Cette page n'existe pas ou a été déplacée.",
+    home: "Retour à l'accueil",
+  },
+  units: {
+    tree: { one: "arbre", other: "arbres" },
+  },
+  projects: {
+    arbres: {
+      title: "Adopter un arbre",
+      short: "10\u00a0€ pour un arbre sur le mont Bonga, avec le nom ou le mot de votre choix gravé dessus.",
+      description:
+        "Depuis 2021, les familles du village plantent des arbres indigènes en agroforesterie sur le mont Bonga : plus de 80\u00a0000 arbres et 96\u00a0hectares restaurés. Chaque don de 10\u00a0€ finance un arbre. Vous pouvez y faire graver un prénom, un nom ou un mot, qui apparaîtra aussi dans la forêt des donateurs sur ce site.",
+    },
+    enseignants: {
+      title: "Soutenir un enseignant",
+      short: "Pour les enseignants locaux qui font cours aux enfants des villages autour de Gawah Bonga.",
+      description:
+        "Votre don soutient les enseignants locaux et améliore l'accès à l'éducation pour les enfants et les familles autour de Gawah Bonga.",
+    },
+    ecole: {
+      title: "La bibliothèque de l'école",
+      short: "La fondation a sa propre école pour les jeunes du village. Elle y construit en ce moment une bibliothèque.",
+      description:
+        "En plus des bourses, la fondation fait tourner sa propre école pour les jeunes. Une bibliothèque y est en construction : votre don finance les travaux et l'équipement.",
+    },
+    filles: {
+      title: "Éducation des jeunes filles",
+      short: "Aider les jeunes filles du village à poursuivre leur scolarité.",
+      description: "La fondation fait de l'éducation des jeunes filles une priorité. Ce fonds leur est réservé.",
+    },
+    aquaponie: {
+      title: "Poissons et salades",
+      short: "Le projet le plus récent : les poissons nourrissent les salades, les salades filtrent l'eau des poissons.",
+      description:
+        "C'est le dernier projet lancé par la fondation. Dans le bassin, les déjections des poissons fertilisent les salades, et les racines des salades nettoient l'eau qui retourne aux poissons. Votre don finance les bassins, les alevins et les semences.",
+    },
+    general: {
+      title: "Là où c'est le plus utile",
+      short: "La fondation affecte votre don au projet qui en a le plus besoin.",
+      description: "Vous laissez la fondation décider : arbres, bibliothèque, enseignants ou cultures, selon les besoins du moment.",
+    },
+  },
+  stripe: {
+    engraving: "Gravure : {text}",
+  },
+};
+
+export type Dictionary = typeof fr;
