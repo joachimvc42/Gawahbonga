@@ -8,7 +8,11 @@ import { LOCALES } from "@/i18n/config";
 import { getI18n } from "@/i18n/dictionaries";
 import { alternates } from "@/i18n/links";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
 
 export async function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
