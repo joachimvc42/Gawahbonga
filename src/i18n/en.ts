@@ -8,7 +8,7 @@ export const en: Dictionary = {
     description:
       "Support the Gawah Bonga Foundation in Lombok: more than 80,000 trees planted on Mount Bonga since 2021, more than 400 students on scholarships and a school that is building its library. A tree costs €10, with your name engraved on it.",
     ogDescription:
-      "A tree for €10, with your name engraved on it. Or give to the school library, teachers, girls' education and aquaponics.",
+      "A tree for €10, with your name engraved on it. Or give to the school library, children's education and aquaponics.",
     ogLocale: "en_GB",
   },
   nav: {
@@ -67,7 +67,7 @@ export const en: Dictionary = {
   donate: {
     metaTitle: "Donate",
     metaDescription:
-      "Adopt a tree for €10 with your name engraved, or support the school library, teachers, girls' education and aquaponics in Lombok.",
+      "Adopt a tree for €10 with your name engraved, or support the school library, children's education and aquaponics in Lombok.",
     title: "Donate",
     intro:
       "Pick a project, then continue to the secure payment page. The full amount goes to the project you chose, minus transaction fees.",
@@ -160,33 +160,28 @@ export const en: Dictionary = {
       description:
         "Since 2021, village families have been planting native trees in agroforestry plots on Mount Bonga: more than 80,000 trees and 96 hectares restored. Each €10 donation funds one tree. You can have a first name, a full name or a word engraved on it, and it will also appear in the donors' forest on this site.",
     },
-    enseignants: {
-      title: "Support a teacher",
-      short: "For the local teachers who teach children in the villages around Gawah Bonga.",
-      description:
-        "Your donation supports local teachers and improves access to education for children and families around Gawah Bonga.",
-    },
     ecole: {
       title: "The school library",
       short: "The foundation runs its own school for young people from the village, and is building a library there right now.",
       description:
         "Besides scholarships, the foundation runs its own school for young people. A library is under construction there: your donation pays for the building work and the equipment.",
     },
-    filles: {
-      title: "Girls' education",
-      short: "Help the village girls stay in school.",
-      description: "The foundation makes girls' education a priority. This fund is reserved for them.",
+    education: {
+      title: "Children's education",
+      short: "The same chances for girls as for boys.",
+      description:
+        "The foundation helps the village children go to school and gives girls the same chances as boys, which is often not the case in Lombok. Your donation supports their schooling.",
     },
     aquaponie: {
-      title: "Fish and salad greens",
-      short: "The newest project: the fish feed the greens, and the greens clean the water for the fish.",
+      title: "Aquaponics",
+      short: "The newest project: families raise fish and grow greens to feed themselves, without cutting down trees.",
       description:
-        "This is the foundation's latest project. In the tank, fish waste fertilises the salad greens, and the roots of the greens clean the water that flows back to the fish. Your donation pays for tanks, fingerlings and seeds.",
+        "This is the foundation's latest project. In the tank, fish waste fertilises the salad greens, and the roots of the greens clean the water that flows back to the fish. Families get food from it, so they no longer need to cut down the forest's trees. Your donation pays for tanks, fingerlings and seeds.",
     },
     general: {
       title: "Where it's needed most",
       short: "The foundation assigns your donation to the project that needs it most.",
-      description: "You let the foundation decide: trees, the library, teachers or crops, depending on current needs.",
+      description: "You let the foundation decide: trees, the library, schooling or aquaponics, depending on current needs.",
     },
   },
   stripe: {

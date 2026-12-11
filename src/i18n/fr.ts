@@ -6,7 +6,7 @@ export const fr = {
     description:
       "Soutenez la Gawah Bonga Foundation à Lombok : plus de 80\u00a0000 arbres plantés sur le mont Bonga depuis 2021, plus de 400 élèves boursiers et une école qui construit sa bibliothèque. Un arbre coûte 10\u00a0€, avec votre nom gravé dessus.",
     ogDescription:
-      "Un arbre à 10\u00a0€, avec votre nom gravé dessus. Ou un don pour la bibliothèque de l'école, les enseignants, les jeunes filles et l'aquaponie.",
+      "Un arbre à 10\u00a0€, avec votre nom gravé dessus. Ou un don pour la bibliothèque de l'école, l'éducation des enfants et l'aquaponie.",
     ogLocale: "fr_FR",
   },
   nav: {
@@ -65,7 +65,7 @@ export const fr = {
   donate: {
     metaTitle: "Faire un don",
     metaDescription:
-      "Adoptez un arbre à 10\u00a0€ avec votre nom gravé, ou soutenez la bibliothèque de l'école, les enseignants, les jeunes filles et l'aquaponie à Lombok.",
+      "Adoptez un arbre à 10\u00a0€ avec votre nom gravé, ou soutenez la bibliothèque de l'école, l'éducation des enfants et l'aquaponie à Lombok.",
     title: "Faire un don",
     intro:
       "Choisissez un projet, puis vous passez au paiement sécurisé. Tout le montant est affecté au projet choisi, hors frais de transaction.",
@@ -158,33 +158,28 @@ export const fr = {
       description:
         "Depuis 2021, les familles du village plantent des arbres indigènes en agroforesterie sur le mont Bonga : plus de 80\u00a0000 arbres et 96\u00a0hectares restaurés. Chaque don de 10\u00a0€ finance un arbre. Vous pouvez y faire graver un prénom, un nom ou un mot, qui apparaîtra aussi dans la forêt des donateurs sur ce site.",
     },
-    enseignants: {
-      title: "Soutenir un enseignant",
-      short: "Pour les enseignants locaux qui font cours aux enfants des villages autour de Gawah Bonga.",
-      description:
-        "Votre don soutient les enseignants locaux et améliore l'accès à l'éducation pour les enfants et les familles autour de Gawah Bonga.",
-    },
     ecole: {
       title: "La bibliothèque de l'école",
       short: "La fondation a sa propre école pour les jeunes du village. Elle y construit en ce moment une bibliothèque.",
       description:
         "En plus des bourses, la fondation fait tourner sa propre école pour les jeunes. Une bibliothèque y est en construction : votre don finance les travaux et l'équipement.",
     },
-    filles: {
-      title: "Éducation des jeunes filles",
-      short: "Aider les jeunes filles du village à poursuivre leur scolarité.",
-      description: "La fondation fait de l'éducation des jeunes filles une priorité. Ce fonds leur est réservé.",
+    education: {
+      title: "L'éducation des enfants",
+      short: "Les mêmes chances pour les filles et pour les garçons.",
+      description:
+        "La fondation aide les enfants du village à aller à l'école et donne aux filles les mêmes chances qu'aux garçons, ce qui n'est pas souvent le cas à Lombok. Votre don soutient leur scolarité.",
     },
     aquaponie: {
-      title: "Poissons et salades",
-      short: "Le projet le plus récent : les poissons nourrissent les salades, les salades filtrent l'eau des poissons.",
+      title: "L'aquaponie",
+      short: "Le projet le plus récent : les familles élèvent des poissons et cultivent des salades pour se nourrir, sans couper d'arbres.",
       description:
-        "C'est le dernier projet lancé par la fondation. Dans le bassin, les déjections des poissons fertilisent les salades, et les racines des salades nettoient l'eau qui retourne aux poissons. Votre don finance les bassins, les alevins et les semences.",
+        "C'est le dernier projet lancé par la fondation. Dans le bassin, les déjections des poissons fertilisent les salades, et les racines des salades nettoient l'eau qui retourne aux poissons. Les familles en tirent de quoi se nourrir et n'ont plus besoin de couper les arbres de la forêt. Votre don finance les bassins, les alevins et les semences.",
     },
     general: {
       title: "Là où c'est le plus utile",
       short: "La fondation affecte votre don au projet qui en a le plus besoin.",
-      description: "Vous laissez la fondation décider : arbres, bibliothèque, enseignants ou cultures, selon les besoins du moment.",
+      description: "Vous laissez la fondation décider : arbres, bibliothèque, scolarité ou aquaponie, selon les besoins du moment.",
     },
   },
   stripe: {

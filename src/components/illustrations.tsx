@@ -80,22 +80,16 @@ export function ProjectIcon({ slug, className }: { slug: string; className?: str
           <path {...common} d="M12 22v-7M12 15c-4 0-7-2.5-7-6.5S8 2 12 2s7 2.5 7 6.5S16 15 12 15ZM12 11l-3-2M12 13l3-2.5" />
         </svg>
       );
-    case "enseignants":
-      return (
-        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-          <path {...common} d="M2 9l10-5 10 5-10 5L2 9ZM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6" />
-        </svg>
-      );
     case "ecole":
       return (
         <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
           <path {...common} d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5c-.8 0-1.5.6-1.5 1.4V5.5ZM20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5.6 1.5 1.4V5.5ZM11 19c0 .6.4 1 1 1s1-.4 1-1" />
         </svg>
       );
-    case "filles":
+    case "education":
       return (
         <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-          <path {...common} d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM5 21c.8-3.8 3.6-6 7-6s6.2 2.2 7 6M4 4l3 2M20 4l-3 2" />
+          <path {...common} d="M2 9l10-5 10 5-10 5L2 9ZM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6" />
         </svg>
       );
     case "aquaponie":

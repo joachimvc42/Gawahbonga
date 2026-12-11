@@ -3,8 +3,9 @@
 Site de dons pour la [Gawah Bonga Foundation](https://www.gawahbongafoundation.org/),
 à Dusun Bongak, Desa Tumpak (Lombok Tengah, Indonésie).
 Le donateur choisit un projet : adopter un arbre (10 €, avec un nom ou un mot gravé),
-la bibliothèque de l'école de la fondation (en construction), soutenir un enseignant,
-l'éducation des jeunes filles, l'aquaponie (projet le plus récent), ou « là où c'est le plus utile ».
+la bibliothèque de l'école de la fondation (en construction), l'éducation des enfants
+(les mêmes chances pour les filles et les garçons), l'aquaponie (projet le plus récent),
+ou « là où c'est le plus utile ».
 
 Le site existe en français (`/fr`) et en anglais (`/en`).
 
@@ -102,11 +103,10 @@ inappropriée de la forêt publique.
   annonce 6 000 arbres plantés début décembre 2026. À mettre à jour dans `src/lib/foundation.ts`.
 - **Bibliothèque** : les montants proposés (20, 50, 100, 250 €) sont des valeurs de départ ;
   un coût total ou un objectif chiffré rendrait le projet plus concret.
-- **Jeunes filles** : ce projet vient du brief et n'apparaît pas sur le site de la fondation.
 
 - **Qui encaisse ?** Le compte Stripe doit appartenir à une entité légale : la fondation en Indonésie,
   ou une association relais en Europe. Ce choix décide aussi des reçus fiscaux.
 - **Prix des autres projets** : seul l'arbre à 10 € est fixé. Les montants proposés pour l'école,
-  les jeunes filles et l'aquaponie sont des valeurs de départ.
+  l'éducation des enfants et l'aquaponie sont des valeurs de départ.
 - **Traduction** : l'anglais a été écrit sans relecture par la fondation.
 - **Photos** : le site utilise des illustrations en attendant des photos de la fondation.

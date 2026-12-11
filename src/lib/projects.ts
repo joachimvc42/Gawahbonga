@@ -3,14 +3,13 @@ import type { Dictionary } from "@/i18n/fr";
 
 // Catalogue des projets proposés au don.
 //
-// Arbres, école et enseignants reprennent les catégories de don du site de la
-// fondation (Tree Adoption, School Construction & Equipment, Teacher Support).
-// L'école construit en ce moment sa bibliothèque. L'aquaponie est un projet récent.
-// « Jeunes filles » vient du brief et ne figure pas sur gawahbongafoundation.org.
+// L'école de la fondation construit en ce moment sa bibliothèque.
+// L'éducation des enfants donne aux filles les mêmes chances qu'aux garçons.
+// L'aquaponie est le projet le plus récent.
 //
 // Les montants marqués « À VALIDER » sont des valeurs de départ.
 
-export type ProjectSlug = "arbres" | "enseignants" | "ecole" | "filles" | "aquaponie" | "general";
+export type ProjectSlug = "arbres" | "ecole" | "education" | "aquaponie" | "general";
 
 export type Project = {
   slug: ProjectSlug;
@@ -43,8 +42,7 @@ export const PROJECTS: Project[] = [
     engraving: true,
   },
   { slug: "ecole", accent: "sun", presetsCents: [2000, 5000, 10000, 25000] }, // bibliothèque en construction, À VALIDER
-  { slug: "enseignants", accent: "earth", presetsCents: [2000, 5000, 10000, 25000] }, // À VALIDER
-  { slug: "filles", accent: "rose", presetsCents: [2500, 5000, 10000, 20000] }, // À VALIDER
+  { slug: "education", accent: "earth", presetsCents: [2500, 5000, 10000, 20000] }, // À VALIDER
   { slug: "aquaponie", accent: "lagoon", presetsCents: [2000, 5000, 10000, 25000], isNew: true }, // À VALIDER
   { slug: "general", accent: "sun", presetsCents: [2000, 5000, 10000, 25000] },
 ];
